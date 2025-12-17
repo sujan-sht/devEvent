@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String @db.Text
+  overview    String @db.Text
+  image       String
+  venue       String
+  location    String
+  date        String
+  time        String
+  mode        String
+  audience    String
+  agenda      Json
+  organizer   String
+  tags        Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime
+}
