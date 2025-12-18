@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-export async function GET(request: Request, { params }: { params: { slug: string } }) {
-    const { slug } = params;
+export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
     try {
-        const event = await prisma.event.findFirst({ where: { slug } });
+        const event = await prisma.event.findUnique({ where: { slug } });
         if (!event) {
             return NextResponse.json(
                 { message: "Event not found." },
